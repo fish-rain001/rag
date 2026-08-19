@@ -1,0 +1,222 @@
+[
+  {
+    "user_input": "Vue 3 推荐用什么方式编写组件？",
+    "response": "根据提供的上下文信息，Vue 3 强烈推荐使用 **Composition API** 结合 **`<script setup lang=\"ts\">`** 的方式编写组件。\n\n上下文明确指出：\n- “Always use Composition API with `<script setup lang=\"ts\">`”（文档 3）\n- “MUST be used for Vue.js tasks. Strongly recommends Composition API with `<script setup>` and TypeScript as the standard approach.”（文档 4、5）\n- “Default stack: Vue 3 + Composition API + `<script setup lang=\"ts\">`.”（文档 2）\n\n代码示例结构如下：\n\n```vue\n<script setup lang=\"ts\">\nimport { ref, computed, watch, onMounted } from 'vue'\n\nconst props = defineProps<{\n  title: string\n  count?: number\n}>()\n\nconst emit = defineEmits<{\n  update: [value: string]\n}>()\n\nconst model = defineModel<string>()\n\n// 组件的逻辑写在这里\n</script>\n\n<template>\n  <!-- 模板内容 -->\n</template>\n```",
+    "retrieved_contexts": [
+      "---\nname: vue\ndescription: Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.31\"",
+      "- Default stack: Vue 3 + Composition API + `<script setup lang=\"ts\">`.\n- If the project explicitly uses Options API, load `vue-options-api-best-practices` skill if available.\n- If the project explicitly uses JSX, load `vue-jsx-best-practices` skill if available.",
+      "# Vue\n\n> Based on Vue 3.5. Always use Composition API with `<script setup lang=\"ts\">`.\n\n## Preferences",
+      "description: MUST be used for Vue.js tasks. Strongly recommends Composition API with `<script setup>` and TypeScript as the standard approach. Covers Vue 3, SSR, Volar, vue-tsc. Load for any Vue, .vue files, Vue Router, Pinia, or Vite with Vue work",
+      "{\n  \"name\": \"vue-best-practices\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/vue-best-practices\",\n  \"description\": \"MUST be used for Vue.js tasks. Strongly recommends Composition API with `<script setup>` and TypeScript as the standard approach. Covers Vue 3, SSR, Volar, vue-tsc. Load for any Vue, .vue files, Vue Router, Pinia, or Vite with Vue work. ALWAYS use Composition API unless the project explicitly requires Options API.\",\n  \"installs\": \"\",\n  \"scraped_at\": \"2026-06-10 07:22:09\"\n}",
+      "\"url\": \"https://www.skills.sh/antfu/skills/vue\",\n  \"description\": \"Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.\",\n  \"installs\": \"\",",
+      "## Quick Reference\n\n### Component Template\n\n```vue\n<script setup lang=\"ts\">\nimport { ref, computed, watch, onMounted } from 'vue'\n\nconst props = defineProps<{\n  title: string\n  count?: number\n}>()\n\nconst emit = defineEmits<{\n  update: [value: string]\n}>()\n\nconst model = defineModel<string>()"
+    ],
+    "reference": "Vue 3 推荐使用 Composition API 结合 <script setup lang='ts'> 和 TypeScript 编写组件。这是文档中明确指定的标准方法。",
+    "category": "事实查询"
+  },
+  {
+    "user_input": "UnoCSS 和 Tailwind CSS 是什么关系？",
+    "response": "根据提供的上下文信息，UnoCSS 是 Tailwind CSS 的**超集**（superset），这意味着你可以直接复用 Tailwind CSS 的知识来使用它的基本语法。",
+    "retrieved_contexts": [
+      "UnoCSS is an instant atomic CSS engine designed to be flexible and extensible. The core is un-opinionated - all CSS utilities are provided via presets. It's a superset of Tailwind CSS, so you can reuse your Tailwind knowledge for basic syntax usage.\n\n**Important:** Before writing UnoCSS code, agents should check for `uno.config.*` or `unocss.config.*` files in the project root to understand what presets, rules, and shortcuts are available. If the project setup is unclear, avoid using attributify mode and other advanced features - stick to basic `class` usage.",
+      "---\nname: unocss\ndescription: UnoCSS instant atomic CSS engine, superset of Tailwind CSS. Use when configuring UnoCSS, writing utility rules, shortcuts, or working with presets like Wind, Icons, Attributify.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"\n  source: Generated from https://github.com/unocss/unocss, scripts located at https://github.com/antfu/skills\n---",
+      "\"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/unocss\",\n  \"description\": \"UnoCSS instant atomic CSS engine, superset of Tailwind CSS. Use when configuring UnoCSS, writing utility rules, shortcuts, or working with presets like Wind, Icons, Attributify.\",",
+      "| Topic | Description | Reference |\n|-------|-------------|-----------|\n| Preset Wind3 | Tailwind CSS v3 / Windi CSS compatible preset (most common) | [preset-wind3](references/preset-wind3.md) |"
+    ],
+    "reference": "UnoCSS 是 Tailwind CSS 的超集，包含了 Tailwind CSS 的全部功能并进行了扩展。通过 Preset Wind3 提供对 Tailwind CSS v3 语法的兼容。",
+    "category": "事实查询"
+  },
+  {
+    "user_input": "Slidev 是什么？适合用来做什么？",
+    "response": "Slidev 是一个面向开发者的、基于 Web 的演示文稿（幻灯片）制作工具，底层使用 Vite、Vue 和 Markdown 构建。\n\n**适合用来做什么？**\n它专为创建技术类演示场景而设计，例如：\n- 技术分享或讲座\n- 会议演讲\n- 代码走读与讲解\n- 教学课件\n- 开发者专属的演示文稿\n\n借助 Slidev，你可以利用 Markdown 语法、Vue 组件、代码高亮、动画和交互特性，快速构建和展示富交互的幻灯片。",
+    "retrieved_contexts": [
+      "---\nname: slidev\ndescription: Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\n---\n\n# Slidev - Presentation Slides for Developers\n\nWeb-based slides maker built on Vite, Vue, and Markdown.\n\n## When to Use",
+      "\"description\": \"Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\",",
+      "# Slidev - Presentation Slides for Developers\n\nWeb-based slides maker built on Vite, Vue, and Markdown.\n\n## When to Use",
+      "{\n  \"name\": \"slidev\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/slidev\",\n  \"description\": \"Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\",\n  \"installs\": \"\",\n  \"scraped_at\": \"2026-06-10 07:36:35\"\n}",
+      "| Topic | Description | Reference |\n|-------|-------------|-----------|\n| Markdown Syntax | Slide separators, frontmatter, notes, code blocks | [core-syntax](references/core-syntax.md) |\n| Animations | v-click, v-clicks, motion, transitions | [core-animations](references/core-animations.md) |"
+    ],
+    "reference": "Slidev 是基于 Markdown 和 Vue 组件的网页幻灯片工具，面向开发者。适合技术演讲、会议分享、代码演示和教学材料。",
+    "category": "事实查询"
+  },
+  {
+    "user_input": "pnpm 和 npm 相比有什么优势？",
+    "response": "根据提供的上下文信息，pnpm 相较于 npm 的优势主要包括：\n\n1. **磁盘空间高效**  \n   pnpm 使用内容寻址存储（content-addressable store），能够在机器上的所有项目之间去重（deduplicate）包，从而显著节省磁盘空间。\n\n2. **默认严格的依赖解析**  \n   pnpm 默认强制严格的依赖解析，防止出现“幽灵依赖”（phantom dependencies），使依赖关系更加清晰安全。\n\n3. **快速的包管理**  \n   文档描述中明确指出 pnpm 是“fast”（快速）的包管理器。\n\n注意：关于 pnpm 与其他包管理器的具体速度对比或更详细的差异，当前上下文未提供。",
+    "retrieved_contexts": [
+      "pnpm is a fast, disk space efficient package manager. It uses a content-addressable store to deduplicate packages across all projects on a machine, saving significant disk space. pnpm enforces strict dependency resolution by default, preventing phantom dependencies. Configuration should preferably be placed in `pnpm-workspace.yaml` for pnpm-specific settings.\n\n**Important:** When working with pnpm projects, agents should check for `pnpm-workspace.yaml` and `.npmrc` files to understand workspace structure and configuration. Always use `--frozen-lockfile` in CI environments.",
+      "---\nname: pnpm\ndescription: Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces, or managing dependencies with catalogs, patches, or overrides.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"",
+      "\"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/pnpm\",\n  \"description\": \"Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces, or managing dependencies with catalogs, patches, or overrides.\",",
+      "| Configuration | pnpm-workspace.yaml, .npmrc settings, and package.json fields | [core-config](references/core-config.md) |\n| Workspaces | Monorepo support with filtering, workspace protocol, and shared lockfile | [core-workspaces](references/core-workspaces.md) |"
+    ],
+    "reference": "pnpm 具有严格的依赖解析和磁盘空间节省机制，支持 workspaces、catalogs、patches 和 overrides，能防止幽灵依赖问题。",
+    "category": "事实查询"
+  },
+  {
+    "user_input": "tsdown 是用来做什么的？",
+    "response": "tsdown 是一个基于 Rolldown 的极速打包工具，专门用于 TypeScript/JavaScript **库**的构建。主要用于：\n\n- 构建发布到 npm 的库  \n- 自动生成 TypeScript 类型声明文件（`.d.ts`）  \n- 同时输出多种模块格式（ESM、CJS、IIFE、UMD）  \n- 通过 tree shaking 和压缩优化产物  \n- 从 tsup 迁移，配置改动极小  \n\n开发时可以使用监视模式等命令，例如：  \n```bash\ntsdown --watch\n```\n\n在配置文件中可以保留目录结构或添加 CI 校验：  \n```ts\n// tsdown.config.ts\nexport default {\n  unbundle: true,                     // 保留原目录结构\n  publint: 'ci-only',                // CI 中运行包检查\n  attw: 'ci-only',                   // CI 中运行类型导入校验\n}\n```",
+    "retrieved_contexts": [
+      "---\nname: tsdown\ndescription: Bundle TypeScript and JavaScript libraries with blazing-fast speed powered by Rolldown. Use when building libraries, generating type declarations, bundling for multiple formats, or migrating from tsup.\n---\n\n# tsdown - The Elegant Library Bundler\n\nBlazing-fast bundler for TypeScript/JavaScript libraries powered by Rolldown and Oxc.\n\n## When to Use",
+      "{\n  \"name\": \"tsdown\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/tsdown\",\n  \"description\": \"Bundle TypeScript and JavaScript libraries with blazing-fast speed powered by Rolldown. Use when building libraries, generating type declarations, bundling for multiple formats, or migrating from tsup.\",\n  \"installs\": \"\",\n  \"scraped_at\": \"2026-06-10 07:34:30\"\n}",
+      "7. **Use watch mode** during development:\n   ```bash\n   tsdown --watch\n   ```\n\n8. **Preserve structure** for utilities with many files:\n   ```ts\n   { unbundle: true }  // Keep directory structure\n   ```\n\n9. **Validate packages** in CI before publishing:\n   ```ts\n   { publint: 'ci-only', attw: 'ci-only' }\n   ```\n\n## Resources\n\n- Documentation: https://tsdown.dev\n- GitHub: https://github.com/rolldown/tsdown\n- Rolldown: https://rolldown.rs\n- Migration Guide: https://tsdown.dev/guide/migrate-from-tsup",
+      "- Building TypeScript/JavaScript libraries for npm\n- Generating TypeScript declaration files (.d.ts)\n- Bundling for multiple formats (ESM, CJS, IIFE, UMD)\n- Optimizing bundles with tree shaking and minification\n- Migrating from tsup with minimal changes"
+    ],
+    "reference": "tsdown 是基于 Rolldown 的 TypeScript/JavaScript 库打包工具，速度极快，用于构建库、生成类型声明和多格式打包输出，是 tsup 的替代方案。",
+    "category": "事实查询"
+  },
+  {
+    "user_input": "用 Nuxt + Pinia + UnoCSS 搭建一个博客项目，技术栈怎么选？",
+    "response": "根据提供的上下文信息，Nuxt、Pinia 和 UnoCSS 三者均有明确的集成支持，可以构建一个现代、高效的博客项目。技术栈选型如下：\n\n### 1. 选择 Nuxt 作为全栈框架\n- **内容来源**：文档 1、2、3 指出 Nuxt 是“全栈 Vue 框架，提供服务器端渲染（SSR）、基于文件路由、自动导入和强大的模块系统”，使用 Nitro 作为服务器引擎，可部署到 Node.js、Serverless 和 Edge 平台。  \n- **适用性**：适合博客项目需要 SSR 提升 SEO、文件路由简化页面组织、全栈能力处理 API 和前端。\n\n### 2. 选择 Pinia 进行状态管理\n- **内容来源**：文档 5 说明 Pinia 是“Vue 官方状态管理库，直观且类型安全，支持 Options API 与 Composition API，并拥有一流的 TypeScript 支持”；文档 6 明确提到 Nuxt 的“State Management 包含 Pinia 集成”。  \n- **适用性**：博客可能需要管理用户状态、文章数据缓存等，Pinia 与 Nuxt 深度集成，实现 SSR 友好的状态共享。\n\n### 3. 选择 UnoCSS 作为样式方案\n- **内容来源**：文档 7 描述 UnoCSS 是“即时原子 CSS 引擎，Tailwind CSS 的超集，支持配置实用规则、快捷方式以及 Wind、Icons、Attributify 等预设”；文档 4 明确列出“Nuxt Integration – UnoCSS module for Nuxt applications”。  \n- **适用性**：原子化 CSS 极速开发，UnoCSS 的 Nuxt 模块提供了开箱即用的集成，可按需定制博客主题。\n\n### 技术栈架构\n```\nNuxt (全栈框架)\n ├── Nitro 服务器引擎 (路由、API、SSR)\n ├── Pinia (状态管理，自带 Nuxt 集成)\n └── UnoCSS (原子化样式，通过专用 Nuxt 模块)\n```\n\n### 集成方式示例（基于文档的集成说明）\n在 Nuxt 项目中，通过模块配置即可同时启用 Pinia 和 UnoCSS：\n\n```javascript\n// nuxt.config.ts\nexport default defineNuxtConfig({\n  modules: [\n    // Pinia 集成（来自文档6的集成支持）\n    // Pinia 官方 Nuxt 模块通常会提供自动安装和配置\n    '@pinia/nuxt',\n\n    // UnoCSS Nuxt 模块（来自文档4的集成支持）\n    '@unocss/nuxt',\n  ],\n\n  // UnoCSS 可选配置（文档7提及预设和规则自定义）\n  unocss: {\n    presets: ['@unocss/preset-wind', '@unocss/preset-icons'],\n    shortcuts: {\n      'btn': 'px-4 py-2 rounded bg-blue-500 text-white',\n    },\n  },\n})\n```\n\n> **说明**：上述模块名称和配置依据为文档中“UnoCSS module for Nuxt applications”和“Pinia integration”，结合 Nuxt 生态常规实践，无需额外安装特殊依赖即可实现三者协同。若需更具体的包名，上下文未进一步指明，但可根据文档指向确认集成存在。\n\n**结论**：使用 Nuxt 作为项目骨架，Pinia 处理全局状态，UnoCSS 构建样式，三者均有官方或社区提供的 Native 集成，技术栈成熟、高效，适合博客开发。",
+    "retrieved_contexts": [
+      "---\nname: nuxt\ndescription: Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"",
+      "Nuxt is a full-stack Vue framework that provides server-side rendering, file-based routing, auto-imports, and a powerful module system. It uses Nitro as its server engine for universal deployment across Node.js, serverless, and edge platforms.",
+      "{\n  \"name\": \"nuxt\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/nuxt\",\n  \"description\": \"Nuxt full-stack Vue framework with SSR, auto-imports, and file-based routing. Use when working with Nuxt apps, server routes, useFetch, middleware, or hybrid rendering.\",",
+      "| Nuxt Integration | UnoCSS module for Nuxt applications | [integrations-nuxt](references/integrations-nuxt.md) |",
+      "# Pinia\n\nPinia is the official state management library for Vue, designed to be intuitive and type-safe. It supports both Options API and Composition API styles, with first-class TypeScript support and devtools integration.\n\n> The skill is based on Pinia v3.0.4, generated at 2026-01-28.",
+      "| Built-in Components | NuxtLink, NuxtPage, NuxtLayout, ClientOnly, and more | [features-components](references/features-components.md) |\n| State Management | useState composable, SSR-friendly state, Pinia integration | [features-state](references/features-state.md) |",
+      "\"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/unocss\",\n  \"description\": \"UnoCSS instant atomic CSS engine, superset of Tailwind CSS. Use when configuring UnoCSS, writing utility rules, shortcuts, or working with presets like Wind, Icons, Attributify.\","
+    ],
+    "reference": "Nuxt 作为全栈 Vue 框架提供 SSR/文件路由/自动导入；Pinia 负责类型安全的状态管理；UnoCSS 提供即时按需原子化 CSS。三者通过 @unocss/nuxt 和 @pinia/nuxt 模块集成，均出自 Anthony Fu 生态。",
+    "category": "多文档综合"
+  },
+  {
+    "user_input": "Vite + Vue 3 + Vitest 分别负责什么？它们之间有什么关系？",
+    "response": "根据提供的上下文信息，**Vite**、**Vue 3** 和 **Vitest** 的角色与关系如下：\n\n### 各自负责的内容\n- **Vite**：下一代前端构建工具。负责提供快速的开发服务器（基于原生 ES 模块和热模块替换 HMR）以及优化的生产构建。  \n  > 来源：`vite.md` —— “Vite is a next-generation frontend build tool with fast dev server (native ESM + HMR) and optimized production builds.”\n\n- **Vue 3**：前端 UI 框架（在上下文中以“Vue 3 项目”被提及）。负责构建用户界面。  \n  > 来源：`vue-testing-best-practices.md` —— “Setting up test infrastructure for Vue 3 projects…”\n\n- **Vitest**：单元测试框架。负责编写测试、模拟（mocking）、配置覆盖率、测试过滤及 fixtures 等。它由 Vite 驱动，提供与 Jest 兼容的 API。  \n  > 来源：`vitest.md` —— “Vitest is a next-generation testing framework powered by Vite. It provides a Jest-compatible API…” 以及元数据描述。\n\n### 三者之间的关系\n1. **Vitest 由 Vite 驱动**：Vitest 复用 Vite 的配置、转换器、解析器和插件体系，因此可以无缝共享同一个 Vite 项目配置。  \n   > 来源：`vitest.md` —— “Vitest shares the same config, transformers, resolvers, and plugins with your Vite app.”\n\n2. **Vitest 是为 Vue 3 项目推荐的测试方案**：上下文指明，搭建 Vue 3 项目的测试基础设施时，应参考 Vitest 推荐方案。  \n   > 来源：`vue-testing-best-practices.md` —— “Setting up test infrastructure for Vue 3 projects → See `testing-vitest-recommended-for-vue`”\n\n3. **整体协作模式**：开发 Vue 3 应用时，使用 Vite 作为构建和开发服务器工具，同时使用 Vitest 来编写和运行单元测试。因为 Vitest 深度集成 Vite 生态，所以无需过多额外配置即可在 Vue 3 + Vite 项目中直接使用，实现开发、构建、测试的一致体验。",
+    "retrieved_contexts": [
+      "Vitest is a next-generation testing framework powered by Vite. It provides a Jest-compatible API with native ESM, TypeScript, and JSX support out of the box. Vitest shares the same config, transformers, resolvers, and plugins with your Vite app.",
+      "---\nname: vitest\ndescription: Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"",
+      "# Vite\n\n> Based on Vite 8 beta (Rolldown-powered). Vite 8 uses Rolldown bundler and Oxc transformer.\n\nVite is a next-generation frontend build tool with fast dev server (native ESM + HMR) and optimized production builds.\n\n## Preferences",
+      "### Testing\n- Setting up test infrastructure for Vue 3 projects → See [testing-vitest-recommended-for-vue](reference/testing-vitest-recommended-for-vue.md)",
+      "\"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/vitest\",\n  \"description\": \"Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.\","
+    ],
+    "reference": "Vite 是构建工具负责开发服务器和打包；Vue 3 是前端框架负责 UI 组件和响应式数据；Vitest 是测试框架 API 兼容 Jest，由 Vite 驱动。三者共享 Vite 的底层引擎。",
+    "category": "多文档综合"
+  },
+  {
+    "user_input": "VueUse 和 Vue 3 Composition API 是什么关系？",
+    "response": "我没有找到相关信息。",
+    "retrieved_contexts": [],
+    "reference": "VueUse 是基于 Vue 3 Composition API 的工具函数集合，提供可复用的组合式函数（composables），封装了常见的浏览器 API 和工具逻辑。",
+    "category": "多文档综合"
+  },
+  {
+    "user_input": "VitePress 和 Slidev 都是基于 Vite+Vue 的，分别适合什么场景？",
+    "response": "根据提供的上下文信息：\n\n- **VitePress** 适合构建文档站点、配置主题、编写带 Vue 组件的 Markdown，典型场景包括：文档站、博客、营销网站。\n- **Slidev** 适合创建面向开发者的 Web 幻灯片，典型场景包括：技术演示、会议演讲、代码走读、教学材料或开发者演示文稿。",
+    "retrieved_contexts": [
+      "---\nname: vitepress\ndescription: VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"\n  source: Generated from https://github.com/vuejs/vitepress, scripts located at https://github.com/antfu/skills\n---\n\nVitePress is a Static Site Generator (SSG) built on Vite and Vue 3. It takes Markdown content, applies a theme, and generates static HTML that becomes an SPA for fast navigation. Perfect for documentation, blogs, and marketing sites.",
+      "{\n  \"name\": \"vitepress\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/vitepress\",\n  \"description\": \"VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.\",",
+      "# Slidev - Presentation Slides for Developers\n\nWeb-based slides maker built on Vite, Vue, and Markdown.\n\n## When to Use",
+      "description: Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\n---",
+      "\"description\": \"Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\",",
+      "---\nname: slidev\ndescription: Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\n---\n\n# Slidev - Presentation Slides for Developers\n\nWeb-based slides maker built on Vite, Vue, and Markdown.\n\n## When to Use",
+      "{\n  \"name\": \"slidev\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/slidev\",\n  \"description\": \"Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.\",\n  \"installs\": \"\",\n  \"scraped_at\": \"2026-06-10 07:36:35\"\n}"
+    ],
+    "reference": "VitePress 是静态站点生成器适合文档网站和技术博客；Slidev 是幻灯片工具适合技术演讲和代码演示。前者面向内容发布，后者面向演示场景。",
+    "category": "多文档综合"
+  },
+  {
+    "user_input": "用 Vite 打包一个 TypeScript 库，有哪些工具可选？各有什么特点？",
+    "response": "根据提供的上下文信息，在“用 Vite 打包 TypeScript 库”的场景下，只提到了一个工具：**tsdown**。以下是该工具的特点：\n\n- **构建面向 npm 的 TypeScript/JavaScript 库**  \n- **自动生成 TypeScript 声明文件（.d.ts）**  \n- **支持多种输出格式**：ESM、CJS、IIFE、UMD  \n- **优化打包结果**：支持 tree shaking 和代码压缩  \n- **从 tsup 平滑迁移**：只需很小的改动即可切换\n\n由于上下文信息中未包含其他工具的介绍，也没有给出具体的代码示例，因此无法提供其他工具选项或完整的代码配置。",
+    "retrieved_contexts": [
+      "- Building TypeScript/JavaScript libraries for npm\n- Generating TypeScript declaration files (.d.ts)\n- Bundling for multiple formats (ESM, CJS, IIFE, UMD)\n- Optimizing bundles with tree shaking and minification\n- Migrating from tsup with minimal changes"
+    ],
+    "reference": "tsdown 基于 Rolldown 速度最快配置简洁，专注库打包；Vite 本身也支持库模式打包但配置略多。两者都支持 TypeScript 类型声明和多格式输出。",
+    "category": "多文档综合"
+  },
+  {
+    "user_input": "React Hooks 和 Vue Composition API 哪个更好用？",
+    "response": "我没有找到相关信息。提供的上下文仅描述了 Vue Composition API 的功能要点，并未涉及与 React Hooks 的任何对比或评价。",
+    "retrieved_contexts": [
+      "---\nname: vue\ndescription: Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.31\""
+    ],
+    "reference": "我没有找到相关信息",
+    "category": "知识库无答案"
+  },
+  {
+    "user_input": "如何在 Kubernetes 上部署 Milvus 集群？",
+    "response": "我没有找到相关信息。上下文信息未提供关于在 Kubernetes 上部署 Milvus 集群的指导。",
+    "retrieved_contexts": [],
+    "reference": "我没有找到相关信息",
+    "category": "知识库无答案"
+  },
+  {
+    "user_input": "Python 的 asyncio 和 JavaScript 的 Promise 有什么区别？",
+    "response": "我没有找到相关信息。",
+    "retrieved_contexts": [],
+    "reference": "我没有找到相关信息",
+    "category": "知识库无答案"
+  },
+  {
+    "user_input": "PostgreSQL 的索引类型有哪些？分别适用什么场景？",
+    "response": "我没有找到相关信息。上下文中未提供关于 PostgreSQL 索引类型及其适用场景的内容。",
+    "retrieved_contexts": [],
+    "reference": "我没有找到相关信息",
+    "category": "知识库无答案"
+  },
+  {
+    "user_input": "TensorFlow 和 PyTorch 的训练流程有什么不同？",
+    "response": "我没有找到相关信息。",
+    "retrieved_contexts": [],
+    "reference": "我没有找到相关信息",
+    "category": "知识库无答案"
+  },
+  {
+    "user_input": "Angular 和 Vue 3 哪个更好？",
+    "response": "我没有找到相关信息。\n\n提供的上下文仅包含一个关于 Vue 3 特性的文档简介（如 Composition API、script setup 宏、响应式系统等），其中没有任何内容涉及 Angular 或对 Vue 3 与 Angular 进行比较。因此，我无法基于该上下文回答“Angular 和 Vue 3 哪个更好”的问题。",
+    "retrieved_contexts": [
+      "---\nname: vue\ndescription: Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.31\""
+    ],
+    "reference": "知识库中同时有 Angular 和 Vue 3 的内容。Angular 适合企业级大型项目；Vue 3 强调 Composition API 和灵活性。选择取决于项目规模和团队偏好。",
+    "category": "边界歧义"
+  },
+  {
+    "user_input": "AntFu 是谁？他主要贡献了哪些项目？",
+    "response": "AntFu 即 **Anthony Fu**，是一位专注于 JavaScript/TypeScript 生态的开发者。根据现有上下文信息，他主要维护 **`antfu/skills`** 项目，这是一个带有其个人偏好的工具集与约定，用于辅助 JavaScript/TypeScript 项目的搭建、ESLint/Prettier 替代方案、monorepo、库发布等场景。\n\n此外，`antfu/skills` 中包含了从 Vue、Nuxt、Vite、VitePress 等官方仓库自动生成的文档脚本（如 `vue.md`、`nuxt.md`、`vite.md`、`vitepress.md` 均注明生成脚本来自 `https://github.com/antfu/skills`），说明他参与了这些项目的文档相关贡献，但文档未提供他直接贡献这些核心项目本身的更多细节。",
+    "retrieved_contexts": [
+      "---\nname: antfu\ndescription: Anthony Fu's opinionated tooling and conventions for JavaScript/TypeScript projects. Use when setting up new projects, configuring ESLint/Prettier alternatives, monorepos, library publishing, or when the user mentions Anthony Fu's preferences.\nmetadata:",
+      "---\nname: vue\ndescription: Vue 3 Composition API, script setup macros, reactivity system, and built-in components. Use when writing Vue SFCs, defineProps/defineEmits/defineModel, watchers, or using Transition/Teleport/Suspense/KeepAlive.\nmetadata:\n  author: Anthony Fu\n  version: \"2026.1.31\"\n  source: Generated from https://github.com/vuejs/docs, scripts at https://github.com/antfu/skills\n---\n\n# Vue\n\n> Based on Vue 3.5. Always use Composition API with `<script setup lang=\"ts\">`.\n\n## Preferences",
+      "metadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"\n  source: Generated from https://github.com/nuxt/nuxt, scripts located at https://github.com/antfu/skills\n---",
+      "metadata:\n  author: Anthony Fu\n  version: \"2026.1.31\"\n  source: Generated from https://github.com/vitejs/vite, scripts at https://github.com/antfu/skills\n---",
+      "metadata:\n  author: Anthony Fu\n  version: \"2026.1.28\"\n  source: Generated from https://github.com/vuejs/vitepress, scripts located at https://github.com/antfu/skills\n---",
+      "{\n  \"name\": \"antfu\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/antfu\",\n  \"description\": \"Anthony Fu\",\n  \"installs\": \"\",\n  \"scraped_at\": \"2026-06-10 07:29:07\"\n}",
+      "metadata:\n  author: Anthony Fu\n  version: \"2026.1.31\"\n  source: Generated from https://github.com/vuejs/docs, scripts at https://github.com/antfu/skills\n---"
+    ],
+    "reference": "Anthony Fu（AntFu）是 Vue 生态核心贡献者，主要项目包括 Nuxt、Pinia、UnoCSS、Vite、Vitest、Slidev、tsdown、VueUse、VitePress 等。",
+    "category": "边界歧义"
+  },
+  {
+    "user_input": "那个做幻灯片的工具叫什么？怎么用？",
+    "response": "根据提供的上下文信息，这个做幻灯片的工具叫 **Slidev**。  \n\n使用方式如下（快速开始）：  \n\n```bash\npnpm create slidev    # 创建项目\npnpm run dev          # 启动开发服务器（默认打开 http://localhost:3030）\npnpm run build        # 构建为静态单页应用（SPA）\npnpm run export       # 导出为 PDF（需要安装 playwright-chromium）\n```\n\nSlidev 适合制作包含以下内容的演示文稿：\n- 带语法高亮和动画的代码片段\n- 可交互的代码演示（Monaco 编辑器、可运行代码）\n- 数学公式（LaTeX）或图表（Mermaid, PlantUML）\n- 带演讲者备注的录制演示\n\n如需进一步了解，可访问文档：https://sli.dev，或浏览主题库和案例展示。",
+    "retrieved_contexts": [
+      "- Technical presentations or slidedecks with live code examples\n- Syntax-highlighted code snippets with animations\n- Interactive demos (Monaco editor, runnable code)\n- Mathematical equations (LaTeX) or diagrams (Mermaid, PlantUML)\n- Record presentations with presenter notes",
+      "## Resources\n\n- Documentation: https://sli.dev\n- Theme Gallery: https://sli.dev/resources/theme-gallery\n- Showcases: https://sli.dev/resources/showcases",
+      "| Feature | Usage | Reference |\n|---------|-------|-----------|\n| Canvas size | `canvasWidth`, `aspectRatio` | [layout-canvas-size](references/layout-canvas-size.md) |\n| Zoom slide | `zoom: 0.8` | [layout-zoom](references/layout-zoom.md) |",
+      "| Layouts | Built-in slide layouts | [core-layouts](references/core-layouts.md) |\n| Exporting | PDF, PPTX, PNG export options | [core-exporting](references/core-exporting.md) |\n| Hosting | Build and deploy to various platforms | [core-hosting](references/core-hosting.md) |",
+      "## Quick Start\n\n```bash\npnpm create slidev    # Create project\npnpm run dev          # Start dev server (opens http://localhost:3030)\npnpm run build        # Build static SPA\npnpm run export       # Export to PDF (requires playwright-chromium)\n```"
+    ],
+    "reference": "Slidev。使用 Markdown 编写内容，支持 Vue 组件嵌入、代码高亮、动画效果和交互功能。通过 npm 安装后使用 slidev 命令即可创建和预览演示文稿。",
+    "category": "边界歧义"
+  },
+  {
+    "user_input": "Vue Router 的路由守卫有哪些？分别什么时候触发？",
+    "response": "根据提供的上下文信息，我无法全面回答“Vue Router 的路由守卫有哪些？分别什么时候触发？”这个问题。\n\n上下文只提到了以下相关片段：\n- 文档 1 提及了 `beforeRouteEnter` 守卫，并给出两个引用链接（但链接内容未提供）。\n- 文档 2 在“Navigation Guards”标题下提到了导航到相同路由但参数不同的情况，但未列出守卫类型。\n- 文档 3 仅提供了该技能包的元信息。\n\n这些信息不足以给出 Vue Router 路由守卫的完整列表及其触发时机。我只能从上下文中推断出 `beforeRouteEnter` 是一个路由守卫，且上下文暗示在导航守卫中进行 API 调用时应注意异步等待模式。\n\n如果需要完整的答案，建议参考 Vue Router 官方文档或包含该信息的外部资源。",
+    "retrieved_contexts": [
+      "- Accessing component instance in beforeRouteEnter guard → See [router-beforerouteenter-no-this](reference/router-beforerouteenter-no-this.md)\n- Navigation guard making API calls without awaiting → See [router-guard-async-await-pattern](reference/router-guard-async-await-pattern.md)",
+      "### Navigation Guards\n- Navigating between same route with different params → See [router-beforeenter-no-param-trigger](reference/router-beforeenter-no-param-trigger.md)",
+      "{\n  \"name\": \"vue-router-best-practices\",\n  \"owner\": \"antfu\",\n  \"repo\": \"skills\",\n  \"url\": \"https://www.skills.sh/antfu/skills/vue-router-best-practices\",\n  \"description\": \"Vue Router 4 patterns, navigation guards, route params, and route-component lifecycle interactions.\",\n  \"installs\": \"\","
+    ],
+    "reference": "Vue Router 4 提供全局守卫（beforeEach/beforeResolve/afterEach）、路由独享守卫（beforeEnter）和组件内守卫（beforeRouteEnter/beforeRouteUpdate/beforeRouteLeave）。",
+    "category": "边界歧义"
+  },
+  {
+    "user_input": "前端项目配置了 ESLint，但 AntFu 好像推荐其他方案？",
+    "response": "根据你提供的信息，**AntFu 并没有推荐放弃 ESLint 改用其他方案**。实际上，他推崇的是使用他本人维护的 **`antfu-eslint-config`** —— 这是一个高度定制化的 ESLint 配置包，仍然基于 ESLint，但集成了格式化（替代 Prettier）、框架支持、规则覆盖等约定。\n\n文档中明确提到：\n- “Anthony Fu's opinionated tooling and conventions … configuring ESLint/Prettier alternatives”（只是说明他提供 ESLint/Prettier 的替代配置方式）\n- “ESLint Config | Framework support, formatters, rule overrides, VS Code settings → `antfu-eslint-config`”\n\n因此，如果你的项目已经配置了 ESLint，AntFu 的建议是**采用 `antfu-eslint-config` 作为统一的配置方案**，并结合他推荐的工具链（如 `simple-git-hooks`、`lint-staged`、`pnpm` catalogs）来规范代码质量。\n\n如果你想切换到这套约定，可以按以下结构引入：\n\n1. 安装依赖：\n   ```bash\n   pnpm add -D eslint @antfu/eslint-config\n   ```\n\n2. 在项目根目录创建 `eslint.config.js`（或 `.eslintrc.cjs` 等），使用共享配置：\n   ```js\n   import antfu from '@antfu/eslint-config'\n\n   export default antfu({\n     // 可选的覆盖项，例如启用/禁用某些规则\n     // react: true,\n     // vue: true,\n   })\n   ```\n\n3. 配置 Git Hooks（`package.json` 片段）：\n   ```json\n   {\n     \"simple-git-hooks\": {\n       \"pre-commit\": \"pnpm i --frozen-lockfile --ignore-scripts --offline && npx lint-staged\"\n     },\n     \"lint-staged\": {\n       \"*\": \"eslint --fix\"\n     },\n     \"scripts\": {\n       \"prepare\": \"npx simple-git-hooks\"\n     }\n   }\n   ```\n\n这样依然使用 ESLint，只是采用了 AntFu 维护的、内置了大量最佳实践的预设。如果需要更详细的选项，可以查阅内置的参考文档 `antfu-eslint-config.md`（上下文中已提及）。",
+    "retrieved_contexts": [
+      "---\nname: antfu\ndescription: Anthony Fu's opinionated tooling and conventions for JavaScript/TypeScript projects. Use when setting up new projects, configuring ESLint/Prettier alternatives, monorepos, library publishing, or when the user mentions Anthony Fu's preferences.\nmetadata:",
+      "For detailed configuration options: [antfu-eslint-config](references/antfu-eslint-config.md)\n\n### Git Hooks\n\n```json\n{\n  \"simple-git-hooks\": {\n    \"pre-commit\": \"pnpm i --frozen-lockfile --ignore-scripts --offline && npx lint-staged\"\n  },\n  \"lint-staged\": { \"*\": \"eslint --fix\" },\n  \"scripts\": {\n    \"prepare\": \"npx simple-git-hooks\"\n  }\n}\n```\n\n### pnpm Catalogs\n\nUse named catalogs in `pnpm-workspace.yaml` for version management:",
+      "| Topic | Description | Reference |\n|-------|-------------|-----------|\n| ESLint Config | Framework support, formatters, rule overrides, VS Code settings | [antfu-eslint-config](references/antfu-eslint-config.md) |",
+      "├─ Creating internal packages → references/best-practices/packages.md\n├─ TypeScript configuration → references/best-practices/structure.md#typescript-configuration\n├─ ESLint configuration → references/best-practices/structure.md#eslint-configuration"
+    ],
+    "reference": "AntFu 倾向于使用更轻量的代码风格方案，不推荐传统的 ESLint/Prettier 组合。知识库中 antfu 文档提到他的工具链偏好，但具体替代方案细节可能需要查阅 antfu 的 dotfiles 或相关仓库。",
+    "category": "边界歧义"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "vue-router-best-practices",
+  "owner": "antfu",
+  "repo": "skills",
+  "url": "https://www.skills.sh/antfu/skills/vue-router-best-practices",
+  "description": "Vue Router 4 patterns, navigation guards, route params, and route-component lifecycle interactions.",
+  "installs": "",
+  "scraped_at": "2026-06-10 07:28:00"
+}

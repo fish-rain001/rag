@@ -1,0 +1,9 @@
+{
+  "name": "vitepress",
+  "owner": "antfu",
+  "repo": "skills",
+  "url": "https://www.skills.sh/antfu/skills/vitepress",
+  "description": "VitePress static site generator powered by Vite and Vue. Use when building documentation sites, configuring themes, or writing Markdown with Vue components.",
+  "installs": "",
+  "scraped_at": "2026-06-10 07:41:25"
+}
