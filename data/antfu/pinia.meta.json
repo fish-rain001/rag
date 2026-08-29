@@ -1,9 +1,0 @@
-{
-  "name": "pinia",
-  "owner": "antfu",
-  "repo": "skills",
-  "url": "https://www.skills.sh/antfu/skills/pinia",
-  "description": "Pinia official Vue state management library, type-safe and extensible. Use when defining stores, working with state/getters/actions, or implementing store patterns in Vue apps.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:28:06"
-}

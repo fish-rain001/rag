@@ -1,9 +1,0 @@
-{
-  "name": "unocss",
-  "owner": "antfu",
-  "repo": "skills",
-  "url": "https://www.skills.sh/antfu/skills/unocss",
-  "description": "UnoCSS instant atomic CSS engine, superset of Tailwind CSS. Use when configuring UnoCSS, writing utility rules, shortcuts, or working with presets like Wind, Icons, Attributify.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:28:30"
-}

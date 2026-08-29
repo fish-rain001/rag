@@ -25,9 +25,10 @@ Auto-merging：如果多个相关小块都属于同一个父块，
 ============================================================
 """
 
-import requests
 from collections import defaultdict
 from typing import List, Dict, Any, Tuple, Optional
+
+from sentence_transformers import CrossEncoder
 
 from . import config
 from .embedding import get_embedding_service
@@ -35,57 +36,47 @@ from .milvus_client import get_milvus_client
 
 
 # ================================================================
-# Rerank
+# Rerank（本地重排模型）
 # ================================================================
+_reranker: Optional[CrossEncoder] = None
+
+
+def _get_reranker() -> CrossEncoder:
+    """获取本地重排模型单例（懒加载）"""
+    global _reranker
+    if _reranker is None:
+        _reranker = CrossEncoder(config.RERANK_MODEL, device="cpu")
+    return _reranker
+
+
 def rerank_documents(
     query: str,
     docs: List[Dict[str, Any]],
     top_k: int
 ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     """
-    调用外部 Rerank API 重排文档
+    调用本地重排模型对文档重新排序
 
     返回：(重新排序的文档列表, 元信息)
     """
-    if not docs or not config.RERANK_API_URL:
+    if not docs:
         return docs, {"rerank_applied": False}
 
     try:
-        headers = {
-            "Authorization": f"Bearer {config.RERANK_API_KEY}",
-            "Content-Type": "application/json"
-        }
+        reranker = _get_reranker()
 
-        payload = {
-            "model": config.RERANK_MODEL,
-            "query": query,
-            "documents": [doc.get("text", "") for doc in docs],
-            "top_n": top_k,
-            "return_documents": True
-        }
+        # 构造 (query, document) 对，模型输出每对的相关性分数
+        pairs = [[query, doc.get("text", "")] for doc in docs]
+        scores = reranker.predict(pairs)
 
-        response = requests.post(
-            config.RERANK_API_URL,
-            json=payload,
-            headers=headers,
-            timeout=30
-        )
+        # 按分数从高到低排序
+        scored = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
+        reranked = [
+            {**doc, "rerank_score": float(score)}
+            for doc, score in scored[:top_k]
+        ]
 
-        if response.status_code != 200:
-            return docs, {"rerank_applied": False, "rerank_error": "api_error"}
-
-        result = response.json()
-
-        # 按 rerank 结果重新排序
-        reranked = []
-        for item in result.get("results", []):
-            idx = item["index"]
-            reranked.append({
-                **docs[idx],
-                "rerank_score": item.get("relevance_score", 0)
-            })
-
-        return reranked[:top_k], {
+        return reranked, {
             "rerank_applied": True,
             "rerank_model": config.RERANK_MODEL
         }

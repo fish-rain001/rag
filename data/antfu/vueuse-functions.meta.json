@@ -1,9 +1,0 @@
-{
-  "name": "vueuse-functions",
-  "owner": "antfu",
-  "repo": "skills",
-  "url": "https://www.skills.sh/antfu/skills/vueuse-functions",
-  "description": "Apply VueUse composables where appropriate to build concise, maintainable Vue.js / Nuxt features.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:22:22"
-}

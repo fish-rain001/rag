@@ -1,9 +1,0 @@
-{
-  "name": "angular-developer",
-  "owner": "angular",
-  "repo": "skills",
-  "url": "https://www.skills.sh/angular/skills/angular-developer",
-  "description": "Generates Angular code and provides architectural guidance. Trigger when creating projects, components, or services, or for best practices on reactivity (signals, linkedSignal, resource), forms, dependency injection, routing, SSR, accessibility (ARIA), animations, styling (component styles, Tailwind CSS), testing, or CLI tooling.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:27:58"
-}

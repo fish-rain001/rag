@@ -76,7 +76,11 @@ overlap 本质是"接力赛交棒"——两棒之间重叠一小段，保证不�
 import uuid
 from pathlib import Path
 from typing import List, Dict, Any, Optional
-from langchain_community.document_loaders import DirectoryLoader, TextLoader
+
+from bs4 import BeautifulSoup
+from docx import Document
+import pdfplumber
+import pandas as pd
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from . import config
@@ -104,6 +108,59 @@ _SEPARATORS = [
 ]
 
 
+def _extract_text(filepath: Path, ext: str) -> str:
+    """按扩展名分派到对应提取器，统一返回纯文本"""
+    if ext == ".html":
+        return _extract_html(filepath)
+    if ext == ".docx":
+        return _extract_docx(filepath)
+    if ext == ".pdf":
+        return _extract_pdf(filepath)
+    if ext == ".xlsx":
+        return _extract_xlsx(filepath)
+    return filepath.read_text(encoding="utf-8")
+
+
+def _extract_html(filepath: Path) -> str:
+    """HTML：BeautifulSoup 去标签，显式 UTF-8 读取（避免 Windows GBK 乱码）"""
+    raw = filepath.read_text(encoding="utf-8")
+    return BeautifulSoup(raw, "lxml").get_text("\n", strip=True)
+
+
+def _extract_docx(filepath: Path) -> str:
+    """Word：提取段落与表格文本"""
+    doc = Document(str(filepath))
+    parts = [p.text for p in doc.paragraphs if p.text.strip()]
+    for table in doc.tables:
+        for row in table.rows:
+            cells = [c.text.strip() for c in row.cells]
+            if any(cells):
+                parts.append(" | ".join(cells))
+    return "\n".join(parts)
+
+
+def _extract_pdf(filepath: Path) -> str:
+    """PDF：pdfplumber 按页提取"""
+    pages = []
+    with pdfplumber.open(str(filepath)) as pdf:
+        for page in pdf.pages:
+            text = page.extract_text()
+            if text:
+                pages.append(text)
+    return "\n\n".join(pages)
+
+
+def _extract_xlsx(filepath: Path) -> str:
+    """Excel：pandas 按 sheet 转文本"""
+    sheets = pd.read_excel(str(filepath), sheet_name=None)
+    parts = []
+    for name, df in sheets.items():
+        if df.empty:
+            continue
+        parts.append(f"## {name}\n{df.to_string(index=False)}")
+    return "\n\n".join(parts)
+
+
 class DocumentLoader:
     """
     文档加载 + 三级分块（v2.0：RecursiveCharacterTextSplitter + overlap）
@@ -124,59 +181,40 @@ class DocumentLoader:
 
     def load_documents(self, data_dir: Path) -> List[str]:
         """
-        加载 data 目录下所有支持的文本文件（递归子目录）
+        加载 data 目录下所有支持的文件（递归子目录）
 
         支持的文件类型见 config.SUPPORTED_EXTENSIONS：
-        .md, .txt, .py, .js, .ts, .vue, .json, .yaml, .html, .css, .csv 等
+        .md, .txt, .py, .js, .ts, .vue, .json, .yaml, .html, .css, .csv,
+        .docx, .pdf, .xlsx 等
         """
-        all_docs = []
-        for ext in config.SUPPORTED_EXTENSIONS:
-            try:
-                loader = DirectoryLoader(
-                    str(data_dir),
-                    glob=f"**/*{ext}",
-                    loader_cls=TextLoader,
-                    loader_kwargs={"encoding": "utf-8"},
-                    recursive=True,
-                    silent_errors=True,
-                )
-                all_docs.extend(loader.load())
-            except Exception:
-                continue
-
-        return [doc.page_content for doc in all_docs]
+        return [text for text, _ in self.load_documents_with_source(data_dir)]
 
     def load_documents_with_source(self, data_dir: Path) -> List[tuple]:
         """
-        加载 data 目录下所有支持的文本文件，返回 (文本, 相对路径) 列表
+        加载 data 目录下所有支持的文件，返回 (文本, 相对路径) 列表
 
-        相对路径示例: 'antfu/pinia.md', 'agentix-cloud/agentix-ceo.md'
+        按扩展名分派到对应提取器：
+        - .html → BeautifulSoup 去标签
+        - .docx → python-docx 提取段落与表格
+        - .pdf  → pdfplumber 按页提取
+        - .xlsx → pandas 按 sheet 转文本
+        - 其余   → 按 UTF-8 纯文本读取
+
+        相对路径示例: 'md/antfu.md', 'word/使用说明.docx'
         """
-        all_docs = []
-        for ext in config.SUPPORTED_EXTENSIONS:
-            try:
-                loader = DirectoryLoader(
-                    str(data_dir),
-                    glob=f"**/*{ext}",
-                    loader_cls=TextLoader,
-                    loader_kwargs={"encoding": "utf-8"},
-                    recursive=True,
-                    silent_errors=True,
-                )
-                all_docs.extend(loader.load())
-            except Exception:
-                continue
-
+        data_dir = Path(data_dir)
         result = []
-        for doc in all_docs:
-            content = doc.page_content
-            filepath = Path(doc.metadata.get("source", ""))
-            try:
+        for ext in config.SUPPORTED_EXTENSIONS:
+            for filepath in data_dir.rglob(f"*{ext}"):
+                try:
+                    text = _extract_text(filepath, ext)
+                except Exception:
+                    continue
+                if not text or not text.strip():
+                    continue
                 rel_path = filepath.relative_to(data_dir)
-            except ValueError:
-                rel_path = filepath.name
-            # 统一用 / 分隔符，避免 Windows 反斜杠在 Milvus 表达式中被误解析
-            result.append((content, str(rel_path).replace("\\", "/")))
+                # 统一用 / 分隔符，避免 Windows 反斜杠在 Milvus 表达式中被误解析
+                result.append((text, str(rel_path).replace("\\", "/")))
         return result
 
     def _get_splitter(self, chunk_size: int, chunk_overlap: int) -> RecursiveCharacterTextSplitter:

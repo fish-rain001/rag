@@ -40,10 +40,13 @@ langchain + langchain_anthropic    ← LLM 调用 + Anthropic 兼容接口
 langgraph                          ← 状态图编排 + 条件路由
 langchain_huggingface              ← BGE 嵌入模型加载
 pymilvus                           ← Milvus 向量数据库客户端
-sentence-transformers              ← 稠密向量生成
+sentence-transformers              ← BGE 嵌入 + 重排（CrossEncoder）
 ragas                              ← RAG 系统评估框架
 python-dotenv                      ← 读取 .env 配置
-requests                           ← Rerank API HTTP 调用
+beautifulsoup4 + lxml              ← HTML 去标签
+python-docx                        ← Word 文档解析
+pdfplumber                         ← PDF 解析
+pandas + openpyxl                  ← Excel 解析
 numpy                              ← 向量运算
 ```
 
@@ -237,16 +240,21 @@ evaluate.py ──→ rag_graph.py
 
 所属文件：`document_loader.py` — `load_documents_with_source()`
 
-`vectorstore.py` 调用 `loader.load_and_chunk_all(data_dir)`，内部第一步就是加载：
+`vectorstore.py` 调用 `loader.load_and_chunk_all(data_dir)`，内部第一步就是加载。`load_documents_with_source()` 遍历 `config.SUPPORTED_EXTENSIONS`，按扩展名分派到对应的提取器（`_extract_text`），把 5 种格式统一转成纯文本：
 
 ```python
-# document_loader.py → DirectoryLoader 用 TextLoader 读取每个文件
+# document_loader.py → 按扩展名分派到专用提取器
 docs_with_source = [
-    ("Vite is a next-generation frontend build tool...", "antfu/vite.md"),
-    # ... 其余 21 个文件，共 22 篇
+    ("Vite is a next-generation frontend build tool...", "md/vite.md"),      # .md   → UTF-8 纯文本
+    ("Python 教程 — 课前甜点...", "html/tutorial.html"),                      # .html → BeautifulSoup 去标签
+    ("全国地方遥感应用协会...", "word/使用说明.docx"),                          # .docx → python-docx（段落+表格）
+    ("Supporting Information for...", "pdf/paper.pdf"),                     # .pdf  → pdfplumber 按页提取
+    ("cluster1 | 2021-01-13 | ...", "excel/result.xlsx"),                   # .xlsx → pandas 按 sheet 转文本
 ]
 # 数据类型: List[tuple[str, str]]  即 [(文本, 相对路径), ...]
 ```
+
+五种格式各自用专用解析库提取，但对外统一返回纯文本，下游的分块、BM25 建词表、入库逻辑完全无感。
 
 数据在 `document_loader.py` 内部，不传给其他文件。
 
@@ -526,14 +534,14 @@ retrieved = milvus_client.hybrid_retrieve(
 
 ---
 
-**第 6 步：Rerank 重排 → `rag_utils.py` → Jina API**
+**第 6 步：Rerank 重排 → `rag_utils.py` → 本地 CrossEncoder**
 
 所属文件：`rag_utils.py` — `rerank_documents()`
 
-第 5 步的混合检索已经筛出了候选文档。但 BGE 向量检索是"粗筛"——只能判断文本整体方向是否接近，不够精细。Rerank 用更强的 Cross-encoder 模型，逐对计算 (query, doc) 的相关度，做"精排"。
+第 5 步的混合检索已经筛出了候选文档。但 BGE 向量检索是"粗筛"——只能判断文本整体方向是否接近，不够精细。Rerank 用更强的 Cross-encoder 模型，逐对计算 (query, doc) 的相关度，做"精排"。本项目用本地模型 `BAAI/bge-reranker-v2-m3`，不依赖外部 API。
 
 ```
-BGE 检索（粗筛）                    Jina Reranker（精排）
+BGE 检索（粗筛）                    bge-reranker-v2-m3（精排）
 ─────────────────                   ─────────────────
 单文本 → 向量 → 一次编码             (query, doc) 逐对 → 分数
 处理 2457 个文档，取前 15            处理 15 个候选，取前 3
@@ -543,40 +551,30 @@ BGE 检索（粗筛）                    Jina Reranker（精排）
 ```python
 # rag_utils.py → rerank_documents(query="Vite 是什么构建工具？", docs=15条, top_k=3):
 
-# ① 调 Jina Reranker API（HTTP POST，不涉及项目内其他文件）
-headers = {"Authorization": f"Bearer {config.RERANK_API_KEY}"}
-payload = {
-    "model": "jina-reranker",
-    "query": query,                                # "Vite 是什么构建工具？"
-    "documents": [doc["text"] for doc in docs],     # 15 个文档的纯文本
-    "top_n": top_k,                                # 3
-}
-response = requests.post(config.RERANK_API_URL, json=payload, timeout=30)
-#   rag_utils.py  ──HTTP POST──→  api.jina.ai
-#   rag_utils.py  ←──JSON──       {"results": [{"index":0, "relevance_score":0.94}, ...]}
+# ① 本地加载 Cross-encoder 模型（单例懒加载，首次加载后常驻内存）
+_reranker = CrossEncoder(config.RERANK_MODEL, device="cpu")   # "BAAI/bge-reranker-v2-m3"
 
-# ② 按 Jina 返回的 relevance_score 重新排序
-reranked = []
-for item in result["results"]:
-    idx = item["index"]                            # Jina 说第几个文档最相关
-    reranked.append({**docs[idx],                  # 展开原文档全部字段
-                     "rerank_score": item["relevance_score"]})  # 加上 rerank 分数
+# ② 逐对计算 (query, doc) 的相关性分数
+pairs = [[query, doc["text"]] for doc in docs]                # 15 个 (query, doc) 对
+scores = _reranker.predict(pairs)                             # 返回 15 个相关度分数
 
-# ③ 取 top-3，保留原 score 字段的同时加上 rerank_score
-return reranked[:3], {"rerank_applied": True, "rerank_model": "jina-reranker"}
+# ③ 按分数从高到低排序，取 top-3，加上 rerank_score
+scored = sorted(zip(docs, scores), key=lambda x: x[1], reverse=True)
+reranked = [{**doc, "rerank_score": float(s)} for doc, s in scored[:3]]
+return reranked, {"rerank_applied": True, "rerank_model": "BAAI/bge-reranker-v2-m3"}
 ```
 
 **和 Embedding 检索的区别：**
 
 | | Embedding 检索（第 5 步） | Rerank 重排（第 6 步） |
 |---|---|---|
-| 模型 | BGE（轻量，适合大规模） | Jina Cross-encoder（重，逐对计算） |
+| 模型 | BGE（轻量，适合大规模） | bge-reranker-v2-m3 Cross-encoder（重，逐对计算） |
 | 输入 | 单文本 → 向量 | (query, doc) 对 → 分数 |
 | 处理量 | 2457 个 chunk 全库扫描 | 15 个候选精细比对 |
 | 成本 | 一次编码 | 15 次逐对比较 |
 | 输出 | score（RRF 融合分数） | rerank_score（语义相关度） |
 
-如果 API 挂了、超时了、没配 key——返回原始 docs 不变，不阻塞主流程。
+模型权重首次运行时从 HuggingFace Hub 下载到本地缓存（约 2.2GB），之后全程本地推理，无额度限制。如果模型加载失败——返回原始 docs 不变，不阻塞主流程。
 
 ---
 
@@ -760,7 +758,7 @@ persist_chunks():                              用户: "Vite 是什么构建工�
                                               │
                                               ▼
                                             rerank_documents()
-                                              Jina API 精排 → top-3
+                                              本地 CrossEncoder 精排 → top-3
                                               │
                                               ▼
                                             auto_merge_documents()

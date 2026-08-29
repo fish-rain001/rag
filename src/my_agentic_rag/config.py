@@ -5,7 +5,7 @@
 程序启动后，【config.py】被加载，读取各类配置：
 - DeepSeek API 配置（用于 LLM 调用）
 - Milvus 向量数据库配置（用于存储和检索文档向量）
-- Rerank API 配置（用于重排检索结果）
+- Rerank 配置（本地重排模型，用于重排检索结果）
 - BM25 参数配置（用于稀疏向量检索）
 ============================================================
 """
@@ -17,7 +17,7 @@
 采用集中式配置设计：
 1. DeepSeek API：LLM 调用
 2. Milvus：向量数据库（稠密+稀疏混合检索）
-3. Rerank API：结果重排
+3. Rerank（本地重排模型）：结果重排
 4. BM25 参数：稀疏向量检索调优
 ============================================================
 """
@@ -51,11 +51,9 @@ MILVUS_USER = os.getenv("MILVUS_USER", "")
 MILVUS_PASSWORD = os.getenv("MILVUS_PASSWORD", "")
 
 # ================================================================
-# Rerank API 配置
+# Rerank 配置（本地重排模型）
 # ================================================================
-RERANK_API_KEY = os.getenv("RERANK_API_KEY", "")
-RERANK_MODEL = os.getenv("RERANK_MODEL", "jina-reranker")
-RERANK_API_URL = os.getenv("RERANK_API_URL", "https://api.jina.ai/rerank")
+RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
 
 # ================================================================
 # BM25 稀疏向量配置
@@ -102,6 +100,7 @@ SUPPORTED_EXTENSIONS = [
     ".json", ".yaml", ".yml", ".toml", ".xml",  # 配置
     ".html", ".css", ".scss", ".less",  # 前端
     ".csv", ".ini", ".cfg", ".env",  # 数据/配置
+    ".docx", ".pdf", ".xlsx",       # 办公文档（Word/PDF/Excel）
 ]
 MAX_LOAD_DOCS = 50        # 最多加载文档数 (0=全部)
 # 查询改写语义校验：改写后的文本与原问题的向量余弦相似度低于此阈值时，视为改歪，丢弃

@@ -1,9 +1,0 @@
-{
-  "name": "vue-testing-best-practices",
-  "owner": "antfu",
-  "repo": "skills",
-  "url": "https://www.skills.sh/antfu/skills/vue-testing-best-practices",
-  "description": "Use for Vue.js testing. Covers Vitest, Vue Test Utils, component testing, mocking, testing patterns, and Playwright for E2E testing.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:28:07"
-}

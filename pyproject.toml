@@ -17,6 +17,13 @@ dependencies = [
     "numpy",
     "python-dotenv",
     "requests",
+    "sentence-transformers",
+    "beautifulsoup4",
+    "lxml",
+    "python-docx",
+    "pdfplumber",
+    "pandas",
+    "openpyxl",
 ]
 
 [tool.setuptools.packages.find]

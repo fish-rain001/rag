@@ -1,9 +1,0 @@
-{
-  "name": "vitest",
-  "owner": "antfu",
-  "repo": "skills",
-  "url": "https://www.skills.sh/antfu/skills/vitest",
-  "description": "Vitest fast unit testing framework powered by Vite with Jest-compatible API. Use when writing tests, mocking, configuring coverage, or working with test filtering and fixtures.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:21:45"
-}

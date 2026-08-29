@@ -1,9 +1,0 @@
-{
-  "name": "pnpm",
-  "owner": "antfu",
-  "repo": "skills",
-  "url": "https://www.skills.sh/antfu/skills/pnpm",
-  "description": "Node.js package manager with strict dependency resolution. Use when running pnpm specific commands, configuring workspaces, or managing dependencies with catalogs, patches, or overrides.",
-  "installs": "",
-  "scraped_at": "2026-06-10 07:28:01"
-}
